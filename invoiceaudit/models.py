@@ -3,7 +3,7 @@ from decimal import Decimal
 from enum import Enum
 from typing import Annotated, Literal
 
-from pydantic import BaseModel, ConfigDict, Field, model_validator
+from pydantic import BaseModel, ConfigDict, Field, computed_field, model_validator
 
 
 Identifier = Annotated[str, Field(min_length=1, max_length=100)]
@@ -112,6 +112,7 @@ class InvoiceResult(Record):
     total: Money
     findings: list[Finding]
 
+    @computed_field
     @property
     def status(self) -> str:
         if any(finding.severity == "block" for finding in self.findings):
