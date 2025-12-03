@@ -1,0 +1,17 @@
+{
+  "kind": "purchase_order",
+  "number": "PO-2026-0620",
+  "vendor_id": "V-0301",
+  "vendor_name": "Juniper Safety Equipment Ltd.",
+  "issued_on": "2026-06-04",
+  "currency": "GBP",
+  "payment_days": 15,
+  "lines": [
+    {
+      "sku": "VST-1",
+      "description": "High visibility vest pack",
+      "quantity": "20",
+      "unit_price": "16.25"
+    }
+  ]
+}

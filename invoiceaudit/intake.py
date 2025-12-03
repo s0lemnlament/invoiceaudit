@@ -2,11 +2,10 @@
 
 import base64
 import hashlib
-import json
 from pathlib import Path
 from typing import Annotated, Literal
 
-from pydantic import Field, TypeAdapter
+from pydantic import Field, TypeAdapter, ValidationError
 
 from invoiceaudit.models import (
     Document,
@@ -137,8 +136,6 @@ def load_manifest(
         except (ValueError, OSError) as exc:
             # Validation details can contain private document values. Keep those
             # out of reports and use the failing field paths only.
-            from pydantic import ValidationError
-
             if isinstance(exc, ValidationError):
                 locations = [".".join(map(str, error["loc"])) for error in exc.errors()]
                 message = "Invalid fields: " + ", ".join(locations)

@@ -1,0 +1,23 @@
+{
+  "kind": "invoice",
+  "number": "HMC-6304",
+  "po_number": "PO-2026-0618",
+  "vendor_id": "V-0237",
+  "vendor_name": "Harbor Motion Components Ltd.",
+  "issued_on": "2026-06-11",
+  "due_on": "2026-06-25",
+  "currency": "GBP",
+  "lines": [
+    {
+      "sku": "BRG-6208",
+      "description": "Sealed roller bearing",
+      "quantity": "40",
+      "unit_price": "81.00",
+      "line_total": "3200.00"
+    }
+  ],
+  "subtotal": "3200.00",
+  "tax_rate": "20",
+  "tax": "640.00",
+  "total": "3840.00"
+}

@@ -1,0 +1,14 @@
+{
+  "kind": "receipt",
+  "number": "GRN-9036",
+  "po_number": "PO-2026-0618",
+  "vendor_id": "V-0237",
+  "received_on": "2026-06-10",
+  "lines": [
+    {
+      "sku": "BRG-6208",
+      "description": "Sealed roller bearing",
+      "quantity": "30"
+    }
+  ]
+}

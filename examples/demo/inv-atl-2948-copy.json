@@ -1,0 +1,30 @@
+{
+  "kind": "invoice",
+  "number": "ATL-2948",
+  "po_number": "PO-2026-0617",
+  "vendor_id": "V-0182",
+  "vendor_name": "Atlas Process Supply Ltd.",
+  "issued_on": "2026-06-10",
+  "due_on": "2026-07-10",
+  "currency": "GBP",
+  "lines": [
+    {
+      "sku": "FLT-10",
+      "description": "10-inch process filter",
+      "quantity": "100",
+      "unit_price": "24.50",
+      "line_total": "2450.00"
+    },
+    {
+      "sku": "GSK-44",
+      "description": "EPDM flange gasket",
+      "quantity": "40",
+      "unit_price": "12.80",
+      "line_total": "512.00"
+    }
+  ],
+  "subtotal": "2962.00",
+  "tax_rate": "20",
+  "tax": "592.40",
+  "total": "3554.40"
+}

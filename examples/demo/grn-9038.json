@@ -1,0 +1,14 @@
+{
+  "kind": "receipt",
+  "number": "GRN-9038",
+  "po_number": "PO-2026-0620",
+  "vendor_id": "V-0301",
+  "received_on": "2026-06-11",
+  "lines": [
+    {
+      "sku": "VST-1",
+      "description": "High visibility vest pack",
+      "quantity": "20"
+    }
+  ]
+}

@@ -54,11 +54,12 @@ def reconcile(documents: list[SourcedDocument]) -> AuditReport:
         else:
             invoices.append(item)
 
-    invoices.sort(key=lambda item: (item.document.issued_on, item.source))
+    invoices.sort(key=lambda item: item.document.issued_on)
     invoice_numbers = {}
     invoice_fingerprints = {}
     invoice_hashes = {}
     billed = defaultdict(Decimal)
+    billing_sources = defaultdict(list)
     results = []
 
     for item in invoices:
@@ -178,18 +179,19 @@ def reconcile(documents: list[SourcedDocument]) -> AuditReport:
                             ordered_line.unit_price, line.unit_price)
 
             for sku, quantity in invoice_quantities.items():
-                if sku not in order_lines:
+                if sku not in order_lines or duplicate:
                     continue
                 key = (po_key, sku)
                 cumulative = billed[key] + quantity
                 if cumulative > order_lines[sku].quantity:
                     add("excess_order_quantity", f"Cumulative invoiced quantity exceeds PO quantity for {sku}.",
-                        [po_item.source], order_lines[sku].quantity, cumulative)
+                        [po_item.source, *billing_sources[key]], order_lines[sku].quantity, cumulative)
                 if cumulative > received[sku]:
                     add("unreceived_quantity", f"Cumulative invoiced quantity exceeds receipts for {sku}.",
-                        [po_item.source, *receipt_sources[sku]], received[sku], cumulative)
-                if not duplicate and vendor_matches and currency_matches:
+                        [po_item.source, *receipt_sources[sku], *billing_sources[key]], received[sku], cumulative)
+                if vendor_matches and currency_matches:
                     billed[key] += quantity
+                    billing_sources[key].append(item.source)
 
         results.append(InvoiceResult(
             source=item.source,

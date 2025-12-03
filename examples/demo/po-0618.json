@@ -1,0 +1,17 @@
+{
+  "kind": "purchase_order",
+  "number": "PO-2026-0618",
+  "vendor_id": "V-0237",
+  "vendor_name": "Harbor Motion Components Ltd.",
+  "issued_on": "2026-06-03",
+  "currency": "GBP",
+  "payment_days": 30,
+  "lines": [
+    {
+      "sku": "BRG-6208",
+      "description": "Sealed roller bearing",
+      "quantity": "40",
+      "unit_price": "79.50"
+    }
+  ]
+}

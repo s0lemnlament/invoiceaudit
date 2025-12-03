@@ -1,0 +1,19 @@
+{
+  "kind": "receipt",
+  "number": "GRN-9034",
+  "po_number": "PO-2026-0617",
+  "vendor_id": "V-0182",
+  "received_on": "2026-06-09",
+  "lines": [
+    {
+      "sku": "FLT-10",
+      "description": "10-inch process filter",
+      "quantity": "100"
+    },
+    {
+      "sku": "GSK-44",
+      "description": "EPDM flange gasket",
+      "quantity": "40"
+    }
+  ]
+}
