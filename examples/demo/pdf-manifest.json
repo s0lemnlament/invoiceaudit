@@ -1,0 +1,44 @@
+{
+  "entries": [
+    {
+      "file": "po-0617.json",
+      "kind": "purchase_order"
+    },
+    {
+      "file": "grn-9034.json",
+      "kind": "receipt"
+    },
+    {
+      "file": "inv-atl-2948.pdf",
+      "kind": "invoice"
+    },
+    {
+      "file": "inv-atl-2948-copy.json",
+      "kind": "invoice"
+    },
+    {
+      "file": "po-0618.json",
+      "kind": "purchase_order"
+    },
+    {
+      "file": "grn-9036.json",
+      "kind": "receipt"
+    },
+    {
+      "file": "inv-hmc-6304.json",
+      "kind": "invoice"
+    },
+    {
+      "file": "po-0620.json",
+      "kind": "purchase_order"
+    },
+    {
+      "file": "grn-9038.json",
+      "kind": "receipt"
+    },
+    {
+      "file": "inv-jse-4183.json",
+      "kind": "invoice"
+    }
+  ]
+}

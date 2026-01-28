@@ -83,8 +83,10 @@ export OPENAI_MODEL='gpt-4.1-mini'
 Restart the web server and check **Extract scans** while uploading a batch, or use the CLI:
 
 ```bash
-python -m invoiceaudit path/to/manifest.json --model "$OPENAI_MODEL"
+python -m invoiceaudit examples/demo/pdf-manifest.json --model "$OPENAI_MODEL"
 ```
+
+The alternate demo manifest contains a real synthetic invoice PDF. The other documents remain in JSON for a mixed batch.
 
 The model transcribes document fields into a Pydantic schema. The original amount printed on a document is retained, even when it is inconsistent with the other fields. Input errors are collected per document, and all monetary comparisons take place in the deterministic reconciliation engine.
 
@@ -129,7 +131,7 @@ pip install -e '.[test]'
 python -m unittest discover -s tests -v
 ```
 
-Coverage includes the full demo batch, partial invoices, repeated receipts, invalid totals, missing documents, ambiguous orders, vendor and currency mismatches, HTML escaping, error reporting and multipart HTTP import. The live vision model and PostgreSQL are optional integrations and are not exercised by the offline suite.
+Coverage includes the full demo batch, partial invoices, repeated receipts, invalid totals, missing documents, ambiguous orders, vendor and currency mismatches, HTML escaping, error reporting and multipart HTTP import. The live vision model is not exercised by the offline suite. The optional PostgreSQL flow is also documented above and was checked against a local PostgreSQL 17 container using the synthetic batch.
 
 ## Limitations
 
