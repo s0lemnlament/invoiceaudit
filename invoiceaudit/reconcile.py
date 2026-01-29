@@ -124,6 +124,10 @@ def reconcile(documents: list[SourcedDocument]) -> AuditReport:
         else:
             po_item = matching_orders[0]
             po = po_item.document
+            order_precedes_invoice = po.issued_on <= invoice.issued_on
+            if not order_precedes_invoice:
+                add("po_date", "Purchase order was issued after the invoice.",
+                    [po_item.source], po.issued_on, invoice.issued_on)
             vendor_matches = normalized(po.vendor_id) == normalized(invoice.vendor_id)
             if not vendor_matches:
                 add("vendor_mismatch", "Invoice and purchase order vendor identifiers differ.",
@@ -189,7 +193,7 @@ def reconcile(documents: list[SourcedDocument]) -> AuditReport:
                 if cumulative > received[sku]:
                     add("unreceived_quantity", f"Cumulative invoiced quantity exceeds receipts for {sku}.",
                         [po_item.source, *receipt_sources[sku], *billing_sources[key]], received[sku], cumulative)
-                if vendor_matches and currency_matches:
+                if vendor_matches and currency_matches and order_precedes_invoice:
                     billed[key] += quantity
                     billing_sources[key].append(item.source)
 
