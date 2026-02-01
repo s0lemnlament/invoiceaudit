@@ -157,6 +157,10 @@ def reconcile(documents: list[SourcedDocument]) -> AuditReport:
                     continue
                 if receipt.received_on > invoice.issued_on:
                     continue
+                if receipt.received_on < po.issued_on:
+                    add("receipt_date", "Receipt predates the purchase order.",
+                        [po_item.source, receipt_item.source], po.issued_on, receipt.received_on)
+                    continue
                 receipt_key = normalized(receipt.number)
                 if receipt_key in receipt_keys:
                     add("duplicate_receipt", "Repeated goods receipt excluded from quantity totals.",
