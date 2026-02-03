@@ -141,8 +141,13 @@ def reconcile(documents: list[SourcedDocument]) -> AuditReport:
                 add("currency_mismatch", "Invoice and purchase order use different currencies.",
                     [po_item.source], po.currency, invoice.currency)
 
-            due_date = invoice.issued_on + timedelta(days=po.payment_days)
-            if invoice.due_on != due_date:
+            try:
+                due_date = invoice.issued_on + timedelta(days=po.payment_days)
+            except OverflowError:
+                due_date = None
+                add("payment_terms", "Approved payment terms exceed the supported date range.",
+                    [po_item.source], observed=invoice.due_on)
+            if due_date is not None and invoice.due_on != due_date:
                 add("payment_terms", "Invoice due date differs from approved payment terms.",
                     [po_item.source], due_date, invoice.due_on)
 
