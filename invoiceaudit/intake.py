@@ -40,7 +40,10 @@ class Manifest(Record):
 def read_input(path: Path) -> bytes:
     if path.stat().st_size > MAX_BYTES:
         raise ValueError(f"File exceeds {MAX_BYTES // (1024 * 1024)} MB limit.")
-    contents = path.read_bytes()
+    with path.open("rb") as stream:
+        contents = stream.read(MAX_BYTES + 1)
+    if len(contents) > MAX_BYTES:
+        raise ValueError(f"File exceeds {MAX_BYTES // (1024 * 1024)} MB limit.")
     if not contents:
         raise ValueError("File is empty.")
     return contents
