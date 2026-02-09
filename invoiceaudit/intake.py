@@ -113,12 +113,16 @@ def load_manifest(
     manifest = Manifest.model_validate_json(read_input(manifest_path))
     documents = []
     errors = []
+    seen_paths = set()
     for entry in manifest.entries:
         path = (manifest_path.parent / entry.file).resolve()
         source = entry.file
         try:
             if not path.is_relative_to(manifest_path.parent):
                 raise ValueError("A manifest file must reside inside the manifest directory.")
+            if path in seen_paths:
+                raise ValueError("Manifest lists this document more than once.")
+            seen_paths.add(path)
             contents = read_input(path)
             if path.suffix.casefold() == ".json":
                 document = DOCUMENT_ADAPTER.validate_json(contents)
