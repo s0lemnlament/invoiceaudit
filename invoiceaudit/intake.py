@@ -131,6 +131,8 @@ def load_manifest(
                 extraction: Literal["json", "multimodal"] = "json"
             elif model:
                 document = multimodal_extract(path, contents, entry.kind, model)
+                if document.kind != entry.kind.value:
+                    raise ValueError("Extracted document kind differs from manifest.")
                 extraction = "multimodal"
             else:
                 raise ValueError("Scan extraction requires --model and an API key.")
