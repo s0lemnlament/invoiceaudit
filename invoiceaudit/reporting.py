@@ -1,6 +1,8 @@
 """Render a self-contained HTML report for an accounts-payable reviewer."""
 
+import csv
 from collections import Counter
+import io
 from html import escape
 from pathlib import Path
 
@@ -82,3 +84,21 @@ def write_report(report: AuditReport, output: Path):
     output.mkdir(parents=True, exist_ok=True)
     (output / "audit.json").write_text(report.model_dump_json(indent=2) + "\n", encoding="utf-8")
     (output / "audit.html").write_text(render_report(report), encoding="utf-8")
+
+
+def invoice_summary_csv(report: AuditReport) -> str:
+    def cell(value):
+        if value.lstrip().startswith(("=", "+", "-", "@")) or value.startswith(("\t", "\r")):
+            return "'" + value
+        return value
+
+    stream = io.StringIO(newline="")
+    writer = csv.writer(stream)
+    writer.writerow(["invoice", "vendor", "source", "currency", "total", "status", "blocking_findings", "review_findings"])
+    for invoice in report.invoices:
+        severities = Counter(finding.severity for finding in invoice.findings)
+        writer.writerow([
+            cell(invoice.number), cell(invoice.vendor), cell(invoice.source), invoice.currency,
+            invoice.total, invoice.status, severities["block"], severities["review"],
+        ])
+    return stream.getvalue()
