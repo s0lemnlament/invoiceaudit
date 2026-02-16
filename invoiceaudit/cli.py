@@ -17,6 +17,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--model", help="Vision model for PDF/image files. JSON works offline.")
     parser.add_argument("--save", action="store_true", help="Persist this audit to DATABASE_URL.")
     parser.add_argument("--csv", action="store_true", help="Also write invoice-summary.csv.")
+    parser.add_argument("--fail-on-hold", action="store_true", help="Return exit code 1 if invoices are held.")
     args = parser.parse_args(argv)
     database_url = os.environ.get("DATABASE_URL")
     if args.save and not database_url:
@@ -50,4 +51,6 @@ def main(argv: list[str] | None = None) -> int:
         print(f"Saved audit run: {run_id}")
     if not report.invoices or errors:
         return 2
+    if args.fail_on_hold and counts["hold"]:
+        return 1
     return 0
