@@ -6,7 +6,7 @@ import sys
 
 from invoiceaudit.intake import load_manifest
 from invoiceaudit.reconcile import reconcile
-from invoiceaudit.reporting import write_report
+from invoiceaudit.reporting import invoice_summary_csv, write_report
 from invoiceaudit.storage import save_audit
 
 
@@ -16,6 +16,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--out", type=Path, default=Path("reports"), help="Directory for JSON and HTML reports.")
     parser.add_argument("--model", help="Vision model for PDF/image files. JSON works offline.")
     parser.add_argument("--save", action="store_true", help="Persist this audit to DATABASE_URL.")
+    parser.add_argument("--csv", action="store_true", help="Also write invoice-summary.csv.")
     args = parser.parse_args(argv)
     database_url = os.environ.get("DATABASE_URL")
     if args.save and not database_url:
@@ -28,6 +29,8 @@ def main(argv: list[str] | None = None) -> int:
         report = reconcile(documents)
         report.input_errors = errors
         write_report(report, args.out)
+        if args.csv:
+            (args.out / "invoice-summary.csv").write_bytes(invoice_summary_csv(report).encode("utf-8"))
     except (OSError, ValueError):
         print("Unable to read manifest or write report. Check the file format and paths.", file=sys.stderr)
         return 2
