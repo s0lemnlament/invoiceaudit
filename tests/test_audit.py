@@ -90,6 +90,20 @@ class AuditTests(unittest.TestCase):
         result = reconcile([order, receipt, invoice]).invoices[0]
         self.assertEqual(codes(result), {"unreceived_quantity"})
 
+    def test_order_and_receipt_dates_are_checked(self):
+        order, receipt, invoice = baseline()
+        order.document.issued_on = invoice.document.issued_on.replace(day=20)
+        result = reconcile([order, receipt, invoice]).invoices[0]
+        self.assertIn("po_date", codes(result))
+        self.assertIn("receipt_date", codes(result))
+        self.assertIn("unreceived_quantity", codes(result))
+
+    def test_payment_term_overflow_is_a_finding(self):
+        order, receipt, invoice = baseline()
+        invoice.document.issued_on = date.max
+        result = reconcile([order, receipt, invoice]).invoices[0]
+        self.assertIn("payment_terms", codes(result))
+
     def test_no_purchase_order(self):
         invoice = baseline()[-1]
         result = reconcile([invoice]).invoices[0]
