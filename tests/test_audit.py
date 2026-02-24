@@ -168,6 +168,33 @@ class AuditTests(unittest.TestCase):
             self.assertFalse(documents)
             self.assertEqual(len(errors), 4)
 
+    def test_manifest_aliases_do_not_import_documents_twice(self):
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp)
+            invoice = baseline()[-1].document
+            (path / "invoice.json").write_text(invoice.model_dump_json())
+            (path / "manifest.json").write_text(json.dumps({"entries": [
+                {"file": "invoice.json", "kind": "invoice"},
+                {"file": "./invoice.json", "kind": "invoice"},
+            ]}))
+            documents, errors = load_manifest(path / "manifest.json")
+            self.assertEqual(len(documents), 1)
+            self.assertEqual(len(errors), 1)
+            self.assertIn("more than once", errors[0].message)
+
+    def test_mismatched_extracted_document_type_is_reported(self):
+        order = baseline()[0].document
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp)
+            (path / "scan.pdf").write_bytes(b"PDF document")
+            (path / "manifest.json").write_text(json.dumps({"entries": [
+                {"file": "scan.pdf", "kind": "invoice"},
+            ]}))
+            with patch("invoiceaudit.intake.multimodal_extract", return_value=order):
+                documents, errors = load_manifest(path / "manifest.json", model="model")
+            self.assertEqual(documents, [])
+            self.assertIn("kind differs", errors[0].message)
+
     def test_multimodal_manifest_uses_provider(self):
         invoice = baseline()[-1].document
         with tempfile.TemporaryDirectory() as temp:
