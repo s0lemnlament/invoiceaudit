@@ -1,6 +1,7 @@
 from datetime import date
 from decimal import Decimal
 import json
+import csv
 from pathlib import Path
 import tempfile
 import unittest
@@ -208,6 +209,17 @@ class AuditTests(unittest.TestCase):
             self.assertEqual(errors, [])
             self.assertEqual(documents[0].extraction, "multimodal")
             extract.assert_called_once_with((path / "scan.pdf").resolve(), b"PDF document", DocumentType.invoice, "vision-model")
+
+    def test_cli_csv_and_hold_exit_status(self):
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp)
+            status = main([str(DEMO), "--out", str(path), "--csv", "--fail-on-hold"])
+            self.assertEqual(status, 1)
+            with (path / "invoice-summary.csv").open(newline="") as stream:
+                rows = list(csv.DictReader(stream))
+            self.assertEqual([row["status"] for row in rows], ["clear", "hold", "hold", "review"])
+            self.assertEqual(rows[1]["blocking_findings"], "1")
+            self.assertTrue((path / "audit.json").exists())
 
     def test_cli_writes_both_formats(self):
         with tempfile.TemporaryDirectory() as temp:
