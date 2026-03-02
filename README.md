@@ -25,7 +25,7 @@ For batch automation, the same engine is available from the terminal.
 python -m invoiceaudit examples/demo/manifest.json --out reports
 ```
 
-The command creates `reports/audit.json` and a browser-readable `reports/audit.html`.
+The command creates `reports/audit.json` and a browser-readable `reports/audit.html`. Add `--csv` to produce `reports/invoice-summary.csv` with invoice status and finding counts. For automation, `--fail-on-hold` returns code 1 when held invoices are present; reports are still written. Input errors or missing invoices return code 2.
 
 ## Demonstration results
 
